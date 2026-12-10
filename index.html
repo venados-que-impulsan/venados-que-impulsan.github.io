@@ -263,7 +263,9 @@ dialog.login::backdrop{background:rgba(13,40,76,.45);backdrop-filter:blur(8px);-
 
 /* ---------- responsivo ---------- */
 @media (max-width:1180px){
-  .cards{grid-template-columns:repeat(3,190px)}
+  .cards{grid-template-columns:repeat(2,190px)}
+  .cards .card.solid{display:none}
+  .hero-copy{max-width:360px}
   .links{display:none}
   .diag{grid-template-columns:1fr}
   .how{grid-template-columns:1fr 1fr}
@@ -289,7 +291,7 @@ dialog.login::backdrop{background:rgba(13,40,76,.45);backdrop-filter:blur(8px);-
   .chip-n{display:inline-flex;margin:24px 20px 0}
   .proto-tag{position:relative;left:auto;top:auto;display:inline-block;margin:0 20px 8px}
   .cards{grid-template-columns:1fr 1fr;margin:16px 20px 0}
-  .cards .card.solid{grid-column:1/-1;min-height:auto}
+  .cards .card.solid{display:block;grid-column:1/-1;min-height:auto}
   .card{background:linear-gradient(160deg,rgba(13,40,76,.78),rgba(47,95,148,.8))}
   .stats{grid-template-columns:1fr}
   .stat{min-height:auto}
