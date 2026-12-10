@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venados que impulsan · Tutorías entre estudiantes de la FCAeI</title>
+<meta name="claude:search" content="Página de una propuesta estudiantil de tutorías entre pares en la FCAeI, llamada Venados que impulsan. Muestra datos de una consulta estudiantil, cómo funcionaría el programa, un piloto de un semestre y un acceso de prototipo. Estética de vidrio helado en azules y verde con un venado cola blanca frente a letras serif gigantes. Landing page escolar.">
+<meta name="description" content="Propuesta estudiantil de tutorías gratuitas entre pares para reducir el rezago, fortalecer la comunidad y prevenir la deserción en la FCAeI.">
+<link rel="preload" href="assets/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/venado.webp" as="image">
+<style>
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/bodoni-moda-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bodoni Moda";font-style:normal;font-weight:400 900;font-display:swap;src:url("assets/fonts/bodoni-moda-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+2113,U+A720-A7FF}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/instrument-sans-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url("assets/fonts/instrument-sans-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+2020,U+20A0-20AB,U+2113,U+A720-A7FF}
+
+:root{
+  /* FCAeI: azul institucional, marino y verde del filete del logo */
+  --navy:#0D284C;
+  --blue:#003366;
+  --blue-2:#2F5F94;
+  --blue-3:#6E93BC;
+  --green:#9EC882;
+  --green-ink:#3F6B2E;
+  --ice:#DCE7F1;
+  --ice-2:#C3D5E6;
+  --paper:#F3F6F9;
+  --ink:#0D284C;
+  --ink-2:#3C5677;
+  --line:rgba(13,40,76,.12);
+  --glass:rgba(255,255,255,.28);
+  --glass-line:rgba(255,255,255,.62);
+  --r-xl:34px;--r-l:26px;--r-m:18px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sans:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --serif:"Bodoni Moda",Didot,"Bodoni 72",serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-color:var(--blue-3) var(--paper)}
+body{font-family:var(--sans);color:var(--ink);background:#B8CCE0;line-height:1.5;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+::selection{background:var(--green);color:var(--navy)}
+::-webkit-scrollbar{width:12px}::-webkit-scrollbar-track{background:var(--paper)}::-webkit-scrollbar-thumb{background:var(--blue-3);border-radius:12px;border:3px solid var(--paper)}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:.22em}
+:focus-visible{outline:2.5px solid var(--blue);outline-offset:3px;border-radius:999px}
+.wrap{width:min(1320px,calc(100% - 40px));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;gap:14px;font:600 15px/1 var(--sans);text-decoration:none;border-radius:999px;padding:7px 7px 7px 24px;min-height:52px;border:0;cursor:pointer;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .3s}
+.btn .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none;transition:transform .5s var(--ease)}
+.btn svg{width:16px;height:16px}
+.btn:hover .ic{transform:translateX(3px) rotate(-45deg)}
+.btn-primary{background:linear-gradient(180deg,#1E5590,var(--blue));color:#fff;box-shadow:0 10px 24px -10px rgba(0,51,102,.65),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-primary .ic{background:#fff;color:var(--blue)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(0,51,102,.7),inset 0 1px 0 rgba(255,255,255,.25)}
+.btn-ghost{background:#fff;color:var(--navy);padding:7px 26px;box-shadow:0 8px 20px -12px rgba(13,40,76,.35)}
+.btn-ghost:hover{transform:translateY(-2px)}
+.btn-green{background:var(--green);color:var(--navy)}
+.btn-green .ic{background:var(--navy);color:var(--green)}
+.btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4);padding:7px 26px}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px #fff}
+.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;transform:none}
+.btn[aria-disabled="true"] .ic{transform:none}
+
+/* ---------- HERO ---------- */
+.hero{padding:22px 0 0}
+.frame{position:relative;overflow:hidden;border-radius:var(--r-xl);min-height:min(900px,calc(100svh - 44px));
+  background:
+    radial-gradient(60% 55% at 50% 62%,#F2F7FB 0%,rgba(242,247,251,0) 70%),
+    radial-gradient(40% 40% at 85% 90%,rgba(158,200,130,.35),rgba(158,200,130,0) 70%),
+    linear-gradient(180deg,#B9CDE1 0%,#D3E0EC 42%,#9DB6CF 78%,#7F9DBD 100%);
+  box-shadow:0 30px 60px -30px rgba(13,40,76,.45);isolation:isolate}
+.nav{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 34px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand img{height:46px;width:auto}
+.brand span{font:600 13px/1.2 var(--sans);color:var(--ink-2);max-width:12ch}
+.links{display:flex;gap:6px;list-style:none}
+.links a{display:block;padding:10px 16px;border-radius:999px;font-size:14px;color:var(--ink-2);text-decoration:none;transition:background .3s,color .3s}
+.links a:hover,.links a[aria-current]{background:rgba(255,255,255,.55);color:var(--navy);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8)}
+.uaem-pill{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:10px 18px;box-shadow:0 8px 20px -14px rgba(13,40,76,.5)}
+.uaem-pill img{height:22px;width:auto}
+
+.giant{position:absolute;inset:16% 0 auto;z-index:1;text-align:center;pointer-events:none;
+  font:400 clamp(5.2rem,17.5vw,17.5rem)/.82 var(--serif);letter-spacing:-.035em;color:transparent;
+  background:linear-gradient(180deg,rgba(255,255,255,.95) 10%,rgba(255,255,255,.35) 85%);-webkit-background-clip:text;background-clip:text;
+  text-shadow:0 1px 0 rgba(255,255,255,.2);white-space:nowrap;will-change:transform}
+.deer{position:absolute;z-index:2;left:50%;bottom:-4%;height:94%;width:auto;max-width:none;transform:translateX(-46%);
+  -webkit-mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.55) 76%,transparent 92%),linear-gradient(90deg,transparent 2%,#000 30%);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 58%,rgba(0,0,0,.55) 76%,transparent 92%),linear-gradient(90deg,transparent 2%,#000 30%);mask-composite:intersect;
+  filter:brightness(1.04) contrast(1.03);will-change:transform}
+.haze{position:absolute;inset:auto 0 0;height:30%;z-index:3;background:linear-gradient(180deg,rgba(183,203,223,0),rgba(183,203,223,.55));pointer-events:none}
+
+.hero-copy{position:absolute;z-index:4;left:clamp(24px,5vw,72px);bottom:clamp(40px,9%,96px);max-width:420px}
+.hero-copy h1{font:400 clamp(2.6rem,4.4vw,4.1rem)/1 var(--sans);letter-spacing:-.035em;color:#fff;text-shadow:0 2px 30px rgba(13,40,76,.35)}
+.hero-copy h1 .amp{font-family:var(--serif);font-style:italic;color:var(--navy);text-shadow:none;margin-right:.12em}
+.hero-copy h1 .l2{display:block;padding-left:.8em}
+.hero-copy p{margin:18px 0 28px 1.2em;color:var(--navy);font-size:15px;max-width:34ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-left:1.2em}
+
+.chip-n{position:absolute;z-index:4;right:clamp(24px,4vw,56px);top:46%;display:flex;align-items:center;gap:12px;padding:6px 18px 6px 6px;border-radius:999px;background:var(--glass);border:1px solid var(--glass-line);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);color:var(--navy);font-size:14px}
+.proto-tag{position:absolute;z-index:4;left:clamp(24px,5vw,72px);top:110px;font-size:12.5px;font-weight:600;color:var(--navy);background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);border-radius:999px;padding:7px 14px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.chip-n b{display:grid;place-items:center;height:36px;padding:0 12px;border-radius:999px;background:var(--navy);color:#fff;font-size:14px}
+
+.cards{position:absolute;z-index:4;right:clamp(24px,4vw,56px);bottom:clamp(28px,6%,64px);display:grid;grid-template-columns:repeat(3,212px);gap:16px;align-items:end}
+.card{position:relative;border-radius:var(--r-l);padding:20px;min-height:168px;color:#fff;
+  background:linear-gradient(160deg,rgba(47,95,148,.52),rgba(13,40,76,.38));border:1px solid rgba(255,255,255,.45);text-decoration:none;
+  backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
+  box-shadow:0 18px 40px -22px rgba(13,40,76,.55),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .6s var(--ease)}
+.card:hover{transform:translateY(-6px)}
+.card .arrow{position:absolute;top:14px;right:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.35);color:var(--navy)}
+.card .arrow svg{width:12px;height:12px}
+.card .tag{display:inline-block;font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.7);color:#fff;margin-bottom:12px}
+.card h3{font:500 21px/1.15 var(--sans);letter-spacing:-.01em;color:#fff;text-shadow:0 1px 10px rgba(13,40,76,.25)}
+.card .big{font:300 64px/.9 var(--sans);letter-spacing:-.05em;color:#fff;text-shadow:0 2px 18px rgba(13,40,76,.25)}
+.card .big small{font-size:.45em;letter-spacing:0}
+.card p{font-size:12.5px;line-height:1.35;color:rgba(255,255,255,.95);margin-top:10px;text-shadow:0 1px 8px rgba(13,40,76,.35)}
+.card.solid{background:linear-gradient(180deg,#fff,#EEF4F9);color:var(--navy);min-height:200px;border-color:#fff}
+.card.solid h3{color:var(--navy);text-shadow:none;margin-top:14px}
+.card.solid p{color:var(--ink-2);text-shadow:none}
+.card.solid .arrow{background:var(--paper)}
+.orb{width:58px;height:58px;border-radius:50%;
+  background:radial-gradient(circle at 32% 28%,#fff 0 8%,#CDE4B9 22%,var(--green) 48%,#4E7F3C 100%);
+  box-shadow:0 10px 20px -8px rgba(63,107,46,.7),inset -6px -8px 14px rgba(13,40,76,.25)}
+
+/* ---------- secciones ---------- */
+main section{padding:clamp(72px,9vw,128px) 0 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+h2{font:500 clamp(2.1rem,3.6vw,3.3rem)/1.04 var(--sans);letter-spacing:-.035em;color:var(--navy);text-wrap:balance}
+h2 em{font-family:var(--serif);font-weight:400;color:var(--blue-2)}
+.lede{color:var(--ink-2);max-width:52ch;font-size:16.5px}
+.more{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;text-decoration:none;color:var(--navy)}
+.more svg{width:16px;height:16px;transition:transform .4s var(--ease)}
+.more:hover svg{transform:translateX(4px)}
+.sheet{background:var(--paper);border-radius:var(--r-xl);padding:clamp(28px,4vw,56px);box-shadow:0 30px 60px -40px rgba(13,40,76,.5)}
+
+/* diagnóstico: fila tipo "featured" */
+.diag{display:grid;grid-template-columns:1fr 2.9fr;gap:28px;align-items:stretch}
+.diag-intro{display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:8px 0}
+.diag-intro .lede{margin-top:16px;font-size:15.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{position:relative;border-radius:var(--r-l);padding:24px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;color:#fff}
+.stat.s1{background:linear-gradient(165deg,#2F5F94,#0D284C)}
+.stat.s2{background:linear-gradient(165deg,#B9D8A3,#7FAE63);color:var(--navy)}
+.stat.s3{background:linear-gradient(165deg,#FFFFFF,#D3E1EE);color:var(--navy);box-shadow:inset 0 0 0 1px var(--line)}
+.stat .num{font:300 76px/.9 var(--sans);letter-spacing:-.05em}
+.stat .num small{font-size:.42em;letter-spacing:0;margin-left:2px}
+.stat .what{font-size:15px;line-height:1.35;max-width:24ch;margin-top:10px}
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:22px}
+.waffle i{aspect-ratio:1;border-radius:50%;background:currentColor;opacity:.2;transform:scale(.6);transition:opacity .5s,transform .6s var(--ease)}
+.waffle i.on{opacity:1;transform:scale(1)}
+.stat .src{font-size:12px;opacity:.75;margin-top:16px}
+
+/* cómo funcionaría: bloque dividido */
+.how{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:clamp(24px,3vw,44px);align-items:center}
+.how-art{position:relative;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:1/1;background:radial-gradient(70% 70% at 40% 35%,#D9EBCB,var(--green) 70%)}
+.how-art img{position:absolute;left:50%;bottom:-14%;height:118%;width:auto;max-width:none;transform:translateX(-46%);filter:grayscale(.15) contrast(1.05)}
+.how-art svg.orbit{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.how-art .stamp{position:absolute;z-index:3;left:18px;bottom:18px;background:rgba(255,255,255,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:9px 16px;font-size:13px;font-weight:600;color:var(--navy)}
+.how-copy p{margin:18px 0 28px;color:var(--ink-2)}
+.subjects{list-style:none;display:grid;gap:12px}
+.subjects li{display:flex;align-items:center;gap:14px;padding:10px 12px 10px 10px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .3s,transform .5s var(--ease)}
+.subjects li:hover{transform:translateX(-4px);box-shadow:inset 0 0 0 1px var(--blue-3)}
+.subjects .sym{width:48px;height:48px;border-radius:50%;flex:none;display:grid;place-items:center;font:500 20px/1 var(--serif);color:#fff;background:var(--blue)}
+.subjects li:nth-child(2) .sym{background:var(--green);color:var(--navy)}
+.subjects li:nth-child(3) .sym{background:var(--blue-2)}
+.subjects li:nth-child(4) .sym{background:var(--navy)}
+.subjects b{display:block;font-size:15.5px;font-weight:600}
+.subjects span{font-size:12.5px;color:var(--ink-2)}
+.subjects .go{margin-left:auto;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);color:var(--navy)}
+.subjects .go svg{width:14px;height:14px}
+
+/* banner oscuro */
+.join{position:relative;overflow:hidden;border-radius:var(--r-xl);background:radial-gradient(60% 120% at 80% 50%,#163B6B 0%,var(--navy) 60%);color:#fff;padding:clamp(36px,5vw,64px);display:grid;grid-template-columns:1fr 1fr;gap:24px;min-height:340px;isolation:isolate}
+.join h2{color:#fff}
+.join h2 em{color:var(--green)}
+.join p{color:#C9D6E6;margin:16px 0 28px;max-width:44ch}
+.join .ctas{display:flex;flex-wrap:wrap;gap:12px}
+.join .note{font-size:12.5px;color:#9FB3CC;margin-top:16px}
+.join .art{position:absolute;right:-2%;bottom:-8%;height:125%;width:auto;max-width:none;z-index:-1;opacity:.9;
+  filter:grayscale(1) brightness(1.15) contrast(1.1);mix-blend-mode:luminosity;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 35%);mask-image:linear-gradient(90deg,transparent 0%,#000 35%)}
+.join svg.ring{position:absolute;right:4%;top:50%;width:62%;transform:translateY(-50%);z-index:-1;opacity:.6}
+
+/* piloto */
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;list-style:none}
+.phase{background:#fff;border-radius:var(--r-l);padding:20px;min-height:230px;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px var(--line);transition:transform .5s var(--ease),box-shadow .4s}
+.phase:hover{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--blue-3),0 18px 30px -22px rgba(13,40,76,.5)}
+.phase .wk{font-size:12.5px;font-weight:600;color:var(--blue-2);display:flex;align-items:center;gap:8px}
+.phase .wk::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--green)}
+.phase h3{font:400 30px/1 var(--serif);letter-spacing:-.02em;margin:22px 0 10px;color:var(--navy)}
+.phase p{font-size:14px;color:var(--ink-2)}
+.phase.now{background:var(--navy);box-shadow:none}
+.phase.now h3{color:#fff}.phase.now p{color:#C9D6E6}.phase.now .wk{color:var(--green)}
+.goal{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;font-size:14.5px;color:var(--ink-2)}
+.goal strong{color:var(--navy)}
+
+/* footer */
+footer{margin-top:clamp(72px,9vw,128px);background:var(--navy);color:#C9D6E6;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:44px 0 28px}
+.foot{display:grid;grid-template-columns:auto 1fr auto;gap:32px;align-items:center}
+.foot .logos{display:flex;align-items:center;gap:22px;padding-right:32px;border-right:1px solid rgba(255,255,255,.15)}
+.foot .logos img{height:40px;width:auto}
+.foot .logos .u{height:24px}
+.foot p{font-size:13.5px;max-width:62ch}
+.foot nav{display:flex;gap:18px;font-size:14px}
+.foot nav a{text-decoration:none;color:#fff}
+.foot nav a:hover{text-decoration:underline}
+.fine{margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px;font-size:12px;color:#8EA4BF;flex-wrap:wrap}
+
+
+/* ---------- inicio de sesión ---------- */
+.nav-end{display:flex;align-items:center;gap:10px}
+.login-btn{font:600 14px/1 var(--sans);color:#fff;background:var(--navy);border:0;border-radius:999px;padding:13px 20px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 8px 20px -12px rgba(13,40,76,.7);transition:transform .4s var(--ease),background .3s}
+.login-btn:hover{transform:translateY(-2px);background:var(--blue)}
+.login-btn svg{width:16px;height:16px}
+dialog.login{margin:auto;border:0;padding:0;background:transparent;width:min(920px,calc(100% - 32px));color:var(--navy)}
+dialog.login::backdrop{background:rgba(13,40,76,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.login-shell{display:grid;grid-template-columns:1fr 1.05fr;border-radius:var(--r-xl);overflow:hidden;background:var(--paper);box-shadow:0 40px 80px -30px rgba(13,40,76,.7)}
+.login-art{position:relative;min-height:520px;overflow:hidden;background:linear-gradient(180deg,#B9CDE1,#D3E0EC 50%,#8FAAC6)}
+.login-art .g{position:absolute;top:10%;left:0;right:0;text-align:center;font:400 6.2rem/.8 var(--serif);letter-spacing:-.04em;color:rgba(255,255,255,.75)}
+.login-art img{position:absolute;left:50%;bottom:0;height:92%;width:auto;max-width:none;transform:translateX(-50%);-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent);mask-image:linear-gradient(180deg,#000 70%,transparent)}
+.login-art .logos{position:absolute;left:20px;bottom:20px;right:20px;display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:999px;padding:8px 18px}
+.login-art .logos img{position:static;height:30px;transform:none;-webkit-mask-image:none;mask-image:none}
+.login-art .logos img.u{height:20px}
+.login-form{padding:clamp(28px,4vw,48px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.login-form .x{position:absolute;top:18px;right:18px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;display:grid;place-items:center;color:var(--navy)}
+.login-form .x svg{width:14px;height:14px}
+.login-form h2{font-size:clamp(2rem,3vw,2.6rem)}
+.login-form .lede{margin:12px 0 28px;font-size:15px}
+.field label{display:block;font-weight:600;font-size:14px;margin-bottom:8px}
+.field input{width:100%;font:500 17px/1 var(--sans);color:var(--navy);padding:17px 20px;border-radius:16px;border:1.5px solid var(--ice-2);background:#fff;caret-color:var(--blue);transition:border-color .2s,box-shadow .2s}
+.field input::placeholder{color:#6B819C}
+.field input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 4px rgba(47,95,148,.15)}
+.field input[aria-invalid="true"]{border-color:#B3261E;box-shadow:0 0 0 4px rgba(179,38,30,.12)}
+.field .hint{font-size:13px;color:var(--ink-2);margin-top:8px}
+.field .err{font-size:13px;color:#B3261E;margin-top:8px;font-weight:600}
+.login-form .btn{margin-top:22px;justify-content:space-between;width:100%}
+.login-form .btn[disabled]{opacity:.6;cursor:progress}
+.login-form .proto{margin-top:20px;font-size:12.5px;color:var(--ink-2);background:#E6EEF6;border-radius:14px;padding:12px 14px}
+.login-done{display:none}
+.login-form.sent .login-step{display:none}
+.login-form.sent .login-done{display:block}
+.login-done .mail{display:inline-block;margin:6px 0 4px;font-weight:600;padding:8px 14px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+@media (prefers-reduced-motion:no-preference){dialog.login[open] .login-shell{animation:up .7s var(--ease) both}}
+@media (max-width:760px){.login-shell{grid-template-columns:1fr}.login-art{min-height:220px}.login-art .g{font-size:5.5rem}.login-art .logos{display:none}}
+
+/* ---------- movimiento ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .js .giant{animation:giantIn 1.6s var(--ease) both}
+  .js .deer{animation:deerIn 1.7s .15s var(--ease) both}
+  .js .hero-copy,.js .chip-n{animation:up 1.1s .55s var(--ease) both}
+  .js .cards .card{animation:up 1.1s var(--ease) both}
+  .js .cards .card:nth-child(1){animation-delay:.7s}
+  .js .cards .card:nth-child(2){animation-delay:.82s}
+  .js .cards .card:nth-child(3){animation-delay:.94s}
+  .js .reveal{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1.1s var(--ease)}
+  .js .reveal.in{opacity:1;transform:none}
+  .orbit ellipse{stroke-dasharray:6 10;animation:spin 30s linear infinite}
+}
+@keyframes giantIn{from{opacity:0;filter:blur(18px);transform:translateY(40px) scale(1.04);letter-spacing:.02em}to{opacity:1;filter:blur(0)}}
+@keyframes deerIn{from{opacity:0;transform:translate(-46%,40px) scale(1.06);filter:blur(10px) saturate(.92)}to{opacity:1}}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1}}
+@keyframes spin{to{stroke-dashoffset:-320}}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1180px){
+  .cards{grid-template-columns:repeat(3,190px)}
+  .links{display:none}
+  .diag{grid-template-columns:1fr}
+  .how{grid-template-columns:1fr 1fr}
+  .how-art{grid-column:1/-1;aspect-ratio:16/8}
+  .how-art img{height:150%;bottom:-20%}
+  .phases{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:860px){
+  .frame{min-height:auto;padding-bottom:24px}
+  .nav{padding:20px}
+  .brand img{height:38px}.brand span{display:none}
+  .giant{inset:14% 0 auto;font-size:18.5vw;letter-spacing:-.045em}
+  .haze{display:none}
+  .deer{filter:brightness(1.08) contrast(1.04)}
+  .stage{overflow:hidden}
+  .stage{position:relative;height:min(86vw,520px)}
+  .deer{height:100%;bottom:-4%}
+  .hero-copy,.chip-n,.cards{position:relative;left:auto;right:auto;bottom:auto;top:auto}
+  .hero-copy{margin:8px 20px 0;max-width:none}
+  .hero-copy h1{color:var(--navy);text-shadow:none}
+  .hero-copy p,.hero-cta{margin-left:0}
+  .hero-copy h1 .amp,.hero-copy h1 .l2{padding-left:0}
+  .chip-n{display:inline-flex;margin:24px 20px 0}
+  .proto-tag{position:relative;left:auto;top:auto;display:inline-block;margin:0 20px 8px}
+  .cards{grid-template-columns:1fr 1fr;margin:16px 20px 0}
+  .cards .card.solid{grid-column:1/-1;min-height:auto}
+  .card{background:linear-gradient(160deg,rgba(13,40,76,.78),rgba(47,95,148,.8))}
+  .stats{grid-template-columns:1fr}
+  .stat{min-height:auto}
+  .how{grid-template-columns:1fr}
+  .join{grid-template-columns:1fr}
+  .join .art{opacity:.35}
+  .phases{grid-template-columns:1fr 1fr}
+  .foot{grid-template-columns:1fr}
+  .foot .logos{border:0;padding:0}
+  .sec-head{flex-direction:column;align-items:start}
+}
+@media (max-width:480px){
+  .phases{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="frame">
+      <nav class="nav" aria-label="Principal">
+        <a class="brand" href="#inicio" aria-label="Venados que impulsan, inicio">
+          <img src="img/fcaei.png" alt="Facultad de Contaduría, Administración e Informática" width="204" height="138">
+        </a>
+        <ul class="links">
+          <li><a href="#inicio" aria-current="page">Inicio</a></li>
+          <li><a href="#diagnostico">Diagnóstico</a></li>
+          <li><a href="#como">Cómo funciona</a></li>
+          <li><a href="#piloto">Piloto</a></li>
+          <li><a href="#sumate">Súmate</a></li>
+        </ul>
+        <div class="nav-end">
+          <div class="uaem-pill"><img src="img/logo-uaem.svg" alt="Universidad Autónoma del Estado de Morelos" width="125" height="30"></div>
+          <button class="login-btn" type="button" data-open-login><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5.5" r="2.8"/><path d="M2.8 14c.7-2.6 2.8-4 5.2-4s4.5 1.4 5.2 4"/></svg>Entrar</button>
+        </div>
+      </nav>
+
+      <div class="stage" id="inicio">
+        <div class="giant" aria-hidden="true" data-depth="0.18">VENADOS</div>
+        <img class="deer" src="img/venado.webp" alt="Venado cola blanca mirando de frente" data-depth="0.06">
+        <div class="haze"></div>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Aprender<span class="l2"><span class="amp">&amp;</span> impulsar</span></h1>
+        <p>Tutorías gratuitas entre compañeros de la FCAeI para reducir el rezago, fortalecer la comunidad y que nadie deje la carrera por falta de apoyo.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#sumate">Quiero tutoría <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+          <a class="btn btn-ghost" href="#sumate">Quiero ser tutor</a>
+        </div>
+      </div>
+
+      <p class="proto-tag">Propuesta estudiantil · no es un sitio oficial de la UAEM</p>
+      <div class="chip-n"><b>2026</b> Consulta estudiantil FCAeI</div>
+
+      <div class="cards">
+        <a class="card" href="#diagnostico">
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9l6-6M4 3h5v5"/></svg></span>
+          <span class="tag">Deserción</span>
+          <div class="big">25<small>%</small></div>
+          <p>pensó en dejar sus estudios este semestre</p>
+        </a>
+        <a class="card solid" href="#como">
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9l6-6M4 3h5v5"/></svg></span>
+          <div class="orb" aria-hidden="true"></div>
+          <h3>Tutoría entre pares</h3>
+          <p>Un venado que entiende la materia acompaña a otro que la está cursando.</p>
+        </a>
+        <a class="card" href="#sumate">
+          <span class="arrow" aria-hidden="true"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9l6-6M4 3h5v5"/></svg></span>
+          <div class="big">84.5<small>%</small></div>
+          <p>recibiría tutorías y el 51.5&nbsp;% podría darlas</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Diagnóstico -->
+  <section id="diagnostico">
+    <div class="wrap">
+      <div class="sheet diag reveal">
+        <div class="diag-intro">
+          <div>
+            <h2>Lo que nos dijo <em>la comunidad</em></h2>
+            <p class="lede">Hicimos una consulta entre estudiantes de la facultad sobre cómo van en sus materias, en su economía y en su vida dentro de la comunidad.</p>
+          </div>
+          <a class="more" href="#como">Ver la propuesta <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <div class="stats">
+          <article class="stat s1">
+            <div>
+              <div class="num" data-count="56">56<small>%</small></div>
+              <p class="what">tiene dificultades para comprender sus materias</p>
+              <div class="waffle" data-fill="56" aria-hidden="true"></div>
+            </div>
+            <p class="src">Rezago académico</p>
+          </article>
+          <article class="stat s2">
+            <div>
+              <div class="num" data-count="70.5">70.5<small>%</small></div>
+              <p class="what">trabaja mientras estudia, y el transporte es el gasto que más pesa</p>
+              <div class="waffle" data-fill="70.5" aria-hidden="true"></div>
+            </div>
+            <p class="src">Condiciones económicas</p>
+          </article>
+          <article class="stat s3">
+            <div>
+              <div class="num" data-count="48">48<small>%</small></div>
+              <p class="what">tiene poca o ninguna confianza para pedir ayuda a sus compañeros</p>
+              <div class="waffle" data-fill="48" aria-hidden="true"></div>
+            </div>
+            <p class="src">Solo el 2&nbsp;% ha usado las tutorías actuales</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cómo funciona -->
+  <section id="como">
+    <div class="wrap">
+      <div class="how">
+        <div class="how-art reveal">
+          <img src="img/venado.webp" alt="" loading="lazy">
+          <svg class="orbit" viewBox="0 0 400 400" aria-hidden="true"><ellipse cx="200" cy="215" rx="185" ry="70" fill="none" stroke="#0D284C" stroke-opacity=".55" stroke-width="1.2" transform="rotate(-14 200 215)"/></svg>
+          <span class="stamp">Martes y miércoles · 13 a 16 h</span>
+        </div>
+        <div class="how-copy reveal">
+          <h2>Cómo <em>funcionaría</em></h2>
+          <p>Las sesiones son gratuitas, presenciales y con opción en línea. Quien sabe la materia la explica, acompaña y, si hace falta, canaliza a un docente o a la coordinación de tutorías.</p>
+          <a class="btn btn-primary" href="#piloto">Ver el piloto <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+        </div>
+        <ul class="subjects reveal" aria-label="Materias del piloto">
+          <li><span class="sym" aria-hidden="true">∫</span><div><b>Cálculo</b><span>La materia más pedida</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></li>
+          <li><span class="sym" aria-hidden="true">$</span><div><b>Contabilidad</b><span>Base de la licenciatura</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></li>
+          <li><span class="sym" aria-hidden="true">x²</span><div><b>Álgebra</b><span>Primeros semestres</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></li>
+          <li><span class="sym" aria-hidden="true">σ</span><div><b>Estadística</b><span>Donde más se atoran</span></div><span class="go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Súmate -->
+  <section id="sumate">
+    <div class="wrap">
+      <div class="join reveal">
+        <svg class="ring" viewBox="0 0 600 300" aria-hidden="true"><ellipse cx="300" cy="150" rx="290" ry="105" fill="none" stroke="#9EC882" stroke-opacity=".55" stroke-width="1.2" transform="rotate(-8 300 150)"/><circle cx="545" cy="96" r="5" fill="#9EC882"/></svg>
+        <img class="art" src="img/venado.webp" alt="" loading="lazy">
+        <div>
+          <h2>Sé parte de la <em>red de venados</em></h2>
+          <p>Si una materia se te complica, pide tu tutoría. Si se te da, ayuda a alguien más: los tutores reciben constancia y se gestionan créditos.</p>
+          <div class="ctas">
+            <a class="btn btn-green" data-form="tutoria" href="#sumate">Quiero tutoría <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+            <a class="btn btn-line" data-form="tutor" href="#sumate">Quiero ser tutor</a>
+          </div>
+          <p class="note" id="form-note">El registro abre cuando arranque la convocatoria del piloto.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Piloto -->
+  <section id="piloto">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Un piloto de <em>un semestre</em></h2>
+        <p class="lede">Empezamos pequeño, medimos y ajustamos antes de crecer.</p>
+      </div>
+      <ol class="phases reveal">
+        <li class="phase"><span class="wk">Semanas 1 y 2</span><h3>Gestión</h3><p>Con la Dirección, la Coordinación de Tutorías y docentes asesores.</p></li>
+        <li class="phase"><span class="wk">Semanas 3 y 4</span><h3>Convocatoria</h3><p>Selección de tutores y registro de tutorados.</p></li>
+        <li class="phase"><span class="wk">Semana 5</span><h3>Capacitación</h3><p>Taller de 8 horas: explicar, acompañar y canalizar.</p></li>
+        <li class="phase now"><span class="wk">Semanas 6 a 15</span><h3>Operación</h3><p>Martes y miércoles de 13 a 16 h, presencial con opción en línea.</p></li>
+        <li class="phase"><span class="wk">Semana 16</span><h3>Evaluación</h3><p>Asistencia, satisfacción y acreditación de materias.</p></li>
+      </ol>
+      <div class="goal reveal">
+        <span>Meta inicial: <strong>15 a 20 tutores</strong> y <strong>60 a 80 tutorados</strong>.</span>
+        <span>Complementa el Plan de Acción Tutorial, no lo sustituye.</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+
+<dialog class="login" id="login" aria-labelledby="login-title">
+  <div class="login-shell">
+    <div class="login-art" aria-hidden="true">
+      <div class="g">VENADOS</div>
+      <img src="img/venado.webp" alt="">
+      <div class="logos"><img src="img/fcaei.png" alt=""><img class="u" src="img/logo-uaem.svg" alt=""></div>
+    </div>
+    <form class="login-form" id="login-form" novalidate>
+      <button class="x" type="button" data-close-login aria-label="Cerrar"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>
+      <div class="login-step">
+        <h2 id="login-title">Entra con tu <em>matrícula</em></h2>
+        <p class="lede">Un solo acceso para pedir tutoría o registrarte como tutor. Usa tu matrícula o tu correo institucional.</p>
+        <div class="field">
+          <label for="usuario">Matrícula o correo institucional</label>
+          <input id="usuario" name="usuario" type="text" inputmode="email" autocomplete="username" spellcheck="false" autocapitalize="off" placeholder="10012345 o nombre@uaem.edu.mx" aria-describedby="usuario-hint">
+          <p class="hint" id="usuario-hint">Solo cuentas @uaem.edu.mx o @uaem.mx.</p>
+          <p class="err" id="usuario-err" role="alert" hidden></p>
+        </div>
+        <button class="btn btn-primary" type="submit">Continuar <span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+        <p class="proto">Sin contraseña: te llegará un código de un solo uso a tu correo institucional.</p>
+      </div>
+      <div class="login-done" aria-live="polite">
+        <h2>Así <em>entrarías</em></h2>
+        <p class="lede">El código de acceso llegaría a:</p>
+        <span class="mail" id="login-mail"></span>
+        <p class="proto">Esta página es un prototipo de la propuesta: el acceso se conecta cuando arranque el piloto. No guardamos ni enviamos lo que escribes.</p>
+        <button class="btn btn-ghost" type="button" data-close-login style="margin-top:20px">Volver a la página</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="logos">
+        <img src="img/fcaei-blanco.png" alt="FCAeI" width="204" height="138">
+        <img class="u" src="img/logo-uaem-blanco.svg" alt="UAEM" width="125" height="30">
+      </div>
+      <p>Venados que impulsan es una propuesta académica del equipo Educación, 7.º A · LAPP, para la Optativa I. Demografía y Población. No es todavía un programa institucional: los incentivos y becas quedan sujetos a revisión de la universidad.</p>
+      <nav aria-label="Pie de página"><a href="#diagnostico">Diagnóstico</a><a href="#como">Cómo funciona</a><a href="#piloto">Piloto</a></nav>
+    </div>
+    <div class="fine">
+      <span>Datos: Consulta estudiantil Venados que impulsan 2026, muestra no probabilística.</span>
+      <span>Foto del venado: Unsplash (licencia libre).</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Enlaces de registro: pega aquí los links de Google Forms cuando existan */
+const FORMS = { tutoria: "", tutor: "" };
+document.querySelectorAll('[data-form]').forEach(a => {
+  const url = FORMS[a.dataset.form];
+  if (url) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+  else { a.setAttribute('aria-disabled','true'); a.setAttribute('aria-describedby','form-note'); a.addEventListener('click', e => e.preventDefault()); }
+});
+if (Object.values(FORMS).some(Boolean)) document.getElementById('form-note').hidden = true;
+
+/* waffles */
+document.querySelectorAll('.waffle').forEach(w => { for (let i=0;i<50;i++) w.appendChild(document.createElement('i')); });
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fill = w => { const n = Math.round(parseFloat(w.dataset.fill)/2); [...w.children].forEach((d,i)=>{ if(i<n) setTimeout(()=>d.classList.add('on'), reduce?0:i*18); }); };
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('.waffle').forEach(fill);
+  io.unobserve(e.target);
+}), {threshold:.18});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+
+/* inicio de sesión (prototipo: no envía nada) */
+const dlg=document.getElementById('login'),lf=document.getElementById('login-form'),inp=document.getElementById('usuario'),err=document.getElementById('usuario-err');
+document.querySelectorAll('[data-open-login]').forEach(b=>b.addEventListener('click',()=>{lf.classList.remove('sent');dlg.showModal();inp.focus()}));
+document.querySelectorAll('[data-close-login]').forEach(b=>b.addEventListener('click',()=>dlg.close()));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const toMail=v=>{v=v.trim().toLowerCase();if(/^\d{8,11}$/.test(v))return v+'@uaem.edu.mx';if(/^[a-z0-9._%+-]+@uaem\.(edu\.)?mx$/.test(v))return v;return null};
+inp.addEventListener('input',()=>{inp.removeAttribute('aria-invalid');err.hidden=true});
+lf.addEventListener('submit',e=>{e.preventDefault();const v=inp.value.trim();
+  if(!v){err.textContent='Escribe tu matrícula o tu correo institucional.';}
+  else if(v.includes('@')&&!toMail(v)){err.textContent='Ese correo no es institucional. Usa el que termina en @uaem.edu.mx.';}
+  else if(!toMail(v)){err.textContent='La matrícula lleva solo números, entre 8 y 11 dígitos.';}
+  else{document.getElementById('login-mail').textContent=toMail(v);lf.classList.add('sent');return}
+  err.hidden=false;inp.setAttribute('aria-invalid','true');inp.focus()});
+
+/* parallax suave del hero: las letras se quedan atrás del venado */
+if (!reduce) {
+  const g = document.querySelector('.giant'), d = document.querySelector('.deer');
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const y = Math.min(scrollY, 900);
+      g.style.transform = `translateY(${y*0.28}px)`;
+      d.style.translate = `0 ${y*0.08}px`;
+      ticking = false;
+    });
+  }, {passive:true});
+}
+</script>
+</body>
+</html>
